@@ -1,0 +1,6 @@
+# Copy to android/signing.properties (git-ignored) and fill in YOUR OWN values.
+# Never commit the real file or your keystore.
+storeFile=keystore/your-release.jks
+storePassword=
+keyAlias=
+keyPassword=

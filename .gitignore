@@ -1,0 +1,33 @@
+# Gradle / build
+.gradle/
+.kotlin/
+build/
+**/build/
+out/
+local.properties
+*.iml
+.idea/
+captures/
+.cxx/
+*.apk
+*.aab
+
+# R8 / ProGuard mapping — never publish
+mapping.txt
+**/mapping/
+*.map
+seeds.txt
+usage.txt
+
+# Signing — never commit
+signing.properties
+keystore/
+*.jks
+*.keystore
+*.p12
+*.pem
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp

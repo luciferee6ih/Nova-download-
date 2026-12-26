@@ -1,0 +1,10 @@
+# Hand-written baseline profile (no device available for a Macrobenchmark run here).
+# Pre-compiles Nova's own code and the Compose/animation paths every screen uses at first launch.
+HSPLapp/nova/downloader/**;->**(**)**
+Lapp/nova/downloader/**;
+HSPLandroidx/compose/runtime/**;->**(**)**
+HSPLandroidx/compose/ui/**;->**(**)**
+HSPLandroidx/compose/foundation/**;->**(**)**
+HSPLandroidx/compose/animation/**;->**(**)**
+HSPLandroidx/compose/material3/**;->**(**)**
+HSPLkotlinx/coroutines/**;->**(**)**

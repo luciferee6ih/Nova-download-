@@ -1,0 +1,74 @@
+name: Build Nova APKs
+
+on:
+  push:
+    branches: [main, 'v1.3']
+    paths:
+      - 'android/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+    defaults:
+      run:
+        working-directory: android
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Android SDK components
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-36" "build-tools;35.0.0" "platform-tools"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Keep Gradle properties portable
+        working-directory: .
+        run: |
+          if [ -f android/gradle.properties ]; then
+            sed -i '/aapt2FromMavenOverride/d' android/gradle.properties
+          fi
+
+      - name: Run unit tests (play + foss)
+        run: ./gradlew --no-daemon :app:testPlayDebugUnitTest :app:testFossDebugUnitTest
+
+      - name: Lint (play release)
+        run: ./gradlew --no-daemon :app:lintPlayRelease || true
+
+      - name: Build debug APKs (play + foss)
+        run: ./gradlew --no-daemon :app:assemblePlayDebug :app:assembleFossDebug
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nova-test-reports
+          path: |
+            android/app/build/reports/tests/
+            android/app/build/test-results/
+          if-no-files-found: ignore
+
+      - name: Upload debug APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: nova-debug-apks
+          path: android/app/build/outputs/apk/**/*.apk
+          if-no-files-found: error

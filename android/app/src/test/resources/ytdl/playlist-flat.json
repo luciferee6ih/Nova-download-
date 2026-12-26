@@ -1,0 +1,4 @@
+{"id":"PL123","title":"Mix","_type":"playlist","extractor_key":"YoutubeTab","webpage_url":"https://www.youtube.com/playlist?list=PL123","entries":[
+{"_type":"url","ie_key":"Youtube","id":"aaa","url":"https://www.youtube.com/watch?v=aaa","title":"One","duration":200},
+{"_type":"url","ie_key":"Youtube","id":"bbb","url":"bbb","title":"Two","duration":180},
+{"_type":"url","ie_key":"Youtube","id":"ccc","url":"https://www.youtube.com/watch?v=ccc","title":"Three"}]}

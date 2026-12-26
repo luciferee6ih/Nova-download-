@@ -1,0 +1,13 @@
+{"id":"dQw4w9WgXcQ","title":"Rick Astley - Never Gonna Give You Up (Official Video)","thumbnail":"https://i.ytimg.com/vi/dQw4w9WgXcQ/maxresdefault.jpg","duration":213,"uploader":"Rick Astley","extractor":"youtube","extractor_key":"Youtube","webpage_url":"https://www.youtube.com/watch?v=dQw4w9WgXcQ","_type":"video",
+"formats":[
+{"format_id":"sb0","ext":"mhtml","format_note":"storyboard","vcodec":"none","acodec":"none","protocol":"mhtml"},
+{"format_id":"139","ext":"m4a","acodec":"mp4a.40.5","vcodec":"none","abr":48.8,"filesize":1300000,"protocol":"https"},
+{"format_id":"140","ext":"m4a","acodec":"mp4a.40.2","vcodec":"none","abr":129.5,"filesize":3449000,"protocol":"https"},
+{"format_id":"251","ext":"webm","acodec":"opus","vcodec":"none","abr":135.9,"filesize":3500000,"protocol":"https"},
+{"format_id":"18","ext":"mp4","acodec":"mp4a.40.2","vcodec":"avc1.42001E","height":360,"width":640,"fps":25,"tbr":503,"filesize_approx":13400000,"protocol":"https"},
+{"format_id":"134","ext":"mp4","acodec":"none","vcodec":"avc1.4d401e","height":360,"width":640,"fps":25,"tbr":300,"filesize":8000000,"protocol":"https"},
+{"format_id":"136","ext":"mp4","acodec":"none","vcodec":"avc1.4d401f","height":720,"width":1280,"fps":25,"tbr":1200,"filesize":32000000,"protocol":"https"},
+{"format_id":"247","ext":"webm","acodec":"none","vcodec":"vp9","height":720,"width":1280,"fps":25,"tbr":1300,"filesize":34000000,"protocol":"https"},
+{"format_id":"137","ext":"mp4","acodec":"none","vcodec":"avc1.640028","height":1080,"width":1920,"fps":25,"tbr":2400,"filesize":64000000,"protocol":"https"},
+{"format_id":"315","ext":"webm","acodec":"none","vcodec":"vp09.00.51.08","height":2160,"width":3840,"fps":60,"tbr":18000,"filesize":480000000,"protocol":"https"}
+]}
